@@ -38,11 +38,13 @@ export async function loadCounters(
   date: string,
   storePath = DEFAULT_COUNTER_FILE,
 ): Promise<DayCounters> {
-  if (!existsSync(storePath)) {
+  if (!existsSync(/*turbopackIgnore: true*/ storePath)) {
     return { date, requests: 0, inputTokens: 0, outputTokens: 0 };
   }
   try {
-    const all = JSON.parse(readFileSync(storePath, 'utf8')) as Record<string, DayCounters>;
+    const all = JSON.parse(
+      readFileSync(/*turbopackIgnore: true*/ storePath, 'utf8'),
+    ) as Record<string, DayCounters>;
     return all[date] ?? { date, requests: 0, inputTokens: 0, outputTokens: 0 };
   } catch {
     return { date, requests: 0, inputTokens: 0, outputTokens: 0 };
@@ -53,17 +55,19 @@ export async function saveCounters(
   c: DayCounters,
   storePath = DEFAULT_COUNTER_FILE,
 ): Promise<void> {
-  mkdirSync(dirname(storePath), { recursive: true });
+  mkdirSync(/*turbopackIgnore: true*/ dirname(storePath), { recursive: true });
   let all: Record<string, DayCounters> = {};
-  if (existsSync(storePath)) {
+  if (existsSync(/*turbopackIgnore: true*/ storePath)) {
     try {
-      all = JSON.parse(readFileSync(storePath, 'utf8')) as Record<string, DayCounters>;
+      all = JSON.parse(
+        readFileSync(/*turbopackIgnore: true*/ storePath, 'utf8'),
+      ) as Record<string, DayCounters>;
     } catch {
       all = {};
     }
   }
   all[c.date] = c;
-  writeFileSync(storePath, `${JSON.stringify(all, null, 2)}\n`, 'utf8');
+  writeFileSync(/*turbopackIgnore: true*/ storePath, `${JSON.stringify(all, null, 2)}\n`, 'utf8');
 }
 
 export async function checkDailyBudget(

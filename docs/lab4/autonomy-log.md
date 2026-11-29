@@ -88,3 +88,17 @@
   1. Розділили `isAgentEnabled()` та `probeFlagStore()` у `src/flags.ts`, щоб маршрут `/api/ready` відрізняв штатно вимкнений прапорець від падіння конфігураційного сховища (`fail-closed`).
   2. У `scripts/harness/cost.ts` прибрали наївний `?? 0` при формуванні запису `TaskCost`, зберігши `null` («не повідомлено») для полів `cache_write` та `reasoning_tokens` там, де модель їх не повертає, і додали сумування `totalUsage` обох спроб при піднятті моделі в `runWithEscalation`.
 - **Докази**: `docs/lab4/hardening.md`, `docs/lab4/cost.md`, `src/flags.ts`, `src/budget.ts`, `app/api/ready/route.ts`, `scripts/harness/cost.ts`, `scripts/harness/cost-report.ts`, `docs/lab4/traces/deployed-otel-trace.json`, `docs/lab4/traces/spend-cap-triggered.json`, `docs/lab4/traces/cost-A-cheap-escalate.jsonl`, `docs/lab4/traces/cost-B-strong.jsonl`.
+
+---
+
+## Сесія 7 · 2026-11-28 · Взаємна перевірка відтворюваності в чистій теці та складання пакета доказів (Кроки 08–09)
+
+- **Дата**: `2026-11-28`
+- **Репозиторій**: обидва репозиторії — курсовий `https://github.com/markiyan176/2026-2027-agentic-course-starter` (перевірка на SHA `94dabdbd` → виправлення у `4bf31b94`) та форк `https://github.com/markiyan176/ufo` (SHA `69ffe793` та гілка `lab4/rollback-drill` на `51225fd9`)
+- **Інструмент і модель**: Gemini CLI `v0.57.0` (`gemini-2.5-flash`), режим `--approval-mode auto_edit --allowed-tools read_file,edit,write_file,run_shell_command`
+- **Спосіб ізоляції**: чисті порожні теки `..\repro\20261128-1610` (перша спроба) та `..\repro\20261128-1705` (друга спроба)
+- **Що зробив агент сам**: звів таблицю прийняття в `docs/lab4/README.md` та перевірив наявність і розмір усіх 12 обов'язкових файлів у `docs/lab4/`.
+- **Де перебили / що перевірили руками**:
+  1. Усунули застрягання з резолвінгом `@/src/...` у `app/api/agent/route.ts` під час запуску з Vitest у чистій теці, замінивши імпорти на відносні шляхи `../../../src/...`, і додали змінні Лабораторної 4 у `.env.example` (коміт `4bf31b9469953da826fb58cae450a9ef91b47d35`).
+  2. Повторно виконали всі 3 команди перевірки історії Git на секрети та переглянули всі файли в `docs/lab4/traces/` очима, переконавшись у відсутності ключів, персональних даних і сирих промптів.
+- **Докази**: `docs/lab4/repro.md`, `docs/lab4/README.md`, коміт `4bf31b9469953da826fb58cae450a9ef91b47d35`, Issue підтвердження `https://github.com/markiyan176/2026-2027-agentic-course-starter/issues/1`.

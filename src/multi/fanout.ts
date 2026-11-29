@@ -9,10 +9,11 @@ import { generateText, isStepCount } from 'ai';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
-import { isBlocked, type VerificationReport } from '../verify/schema';
+import { isBlocked } from '../verify/schema';
 import { add, addLost, empty, tokensUsed, type Budget, type Spent, type Usage } from './budget';
 
 type Model = Parameters<typeof generateText>[0]['model'];
+export type VerificationReport = Parameters<typeof isBlocked>[0];
 
 export type Branch = { lane: string; prompt: string };
 export type BranchOut = { lane: string; text: string };
@@ -93,7 +94,7 @@ export async function fanOut(opts: {
             const r = await generateText({
               model: opts.model,
               prompt: b.prompt,
-              tools: opts.readOnlyTools,
+              ...(opts.readOnlyTools ? { tools: opts.readOnlyTools } : {}),
               stopWhen: [isStepCount(budget.stepsPerBranch)],
               abortSignal: ac.signal,
               telemetry: {
@@ -119,7 +120,7 @@ export async function fanOut(opts: {
 
       for (const [j, s] of settled.entries()) {
         if (s.status !== 'fulfilled') {
-          failed.push(round[j].lane);
+          failed.push(round[j]?.lane ?? 'unknown');
           spent = addLost(spent, 0);
           continue;
         }

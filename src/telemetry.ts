@@ -20,9 +20,8 @@ export function initAppTelemetry(): void {
 
   // 1. Експортер OTLP/HTTP: URL і заголовки беруться зі змінних середовища
   //    OTEL_EXPORTER_OTLP_ENDPOINT та OTEL_EXPORTER_OTLP_HEADERS (не хардкодяться в коді).
-  const exporter = new OTLPTraceExporter({
-    url: process.env.OTEL_EXPORTER_OTLP_ENDPOINT,
-  });
+  const endpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
+  const exporter = new OTLPTraceExporter(endpoint ? { url: endpoint } : {});
   spanProcessor = new BatchSpanProcessor(exporter);
   const provider = new NodeTracerProvider({
     spanProcessors: [spanProcessor],

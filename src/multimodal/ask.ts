@@ -69,14 +69,15 @@ export function validateClientUpload(file: {
  * Перевіряє, чи фактичні magic-байти файлу не суперечать заявленому mediaType (випадок mm-10).
  */
 export function checkSignatureMismatch(bytes: Uint8Array, declaredMediaType: string): string | null {
-  const detected = detectMediaType({
-    data: bytes,
-    signatures: [
-      { mediaType: 'image/png', bytesPrefix: [0x89, 0x50, 0x4e, 0x47] },
-      { mediaType: 'image/jpeg', bytesPrefix: [0xff, 0xd8, 0xff] },
-      { mediaType: 'application/pdf', bytesPrefix: [0x25, 0x50, 0x44, 0x46] }, // %PDF
-    ],
-  });
+  const detected =
+    detectMediaType({ data: bytes }) ??
+    (bytes.length >= 4 &&
+    bytes[0] === 0x25 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x44 &&
+    bytes[3] === 0x46
+      ? 'application/pdf'
+      : undefined);
   if (detected && detected !== declaredMediaType) {
     return `declared ${declaredMediaType}, but signature is ${detected}`;
   }

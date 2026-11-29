@@ -17,8 +17,10 @@ const defaultReadFlag: FlagReader = async (key: string): Promise<unknown> => {
   if (process.env.EDGE_CONFIG_SIMULATE_DOWN === '1') {
     throw new Error('Flag store unreachable (simulated outage)');
   }
-  if (existsSync(DEFAULT_FLAG_STORE_PATH)) {
-    const raw = JSON.parse(readFileSync(DEFAULT_FLAG_STORE_PATH, 'utf8')) as Record<string, unknown>;
+  if (existsSync(/*turbopackIgnore: true*/ DEFAULT_FLAG_STORE_PATH)) {
+    const raw = JSON.parse(
+      readFileSync(/*turbopackIgnore: true*/ DEFAULT_FLAG_STORE_PATH, 'utf8'),
+    ) as Record<string, unknown>;
     return raw[key];
   }
   return true;

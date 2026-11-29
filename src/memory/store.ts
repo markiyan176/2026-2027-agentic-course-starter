@@ -124,7 +124,7 @@ export function proposeMemoryEntry(
  */
 export function stale(
   e: Entry,
-  opts: { courseDir?: string; forkDir?: string } = {},
+  opts: { courseDir?: string | undefined; forkDir?: string | undefined } = {},
 ): boolean {
   if (e.paths.length === 0) return false; // глобальне твердження — перевіряти нічим
   const cwd = e.repo === 'fork' ? (opts.forkDir ?? DEFAULT_FORK_DIR) : (opts.courseDir ?? '.');

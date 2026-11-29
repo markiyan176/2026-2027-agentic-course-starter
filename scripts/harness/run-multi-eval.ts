@@ -131,7 +131,7 @@ async function runDemo() {
           model: 'ollama/qwen2.5-coder:7b',
           results: [
             {
-              criterion: 'A1_citations_exist_in_fork',
+              id: 'A1_citations_exist_in_fork',
               verdict: 'pass',
               evidence: `${q.targetFile}:158 (SHA 69ffe79)`,
               reason: 'Усі посилання гілок підтверджені у форку markiyan176/ufo',
@@ -169,7 +169,7 @@ async function runDemo() {
     wallClockMs: 30_000,
   };
   const stoppedTokenFan = await fanOut({
-    rounds: QUESTIONS[0].rounds,
+    rounds: QUESTIONS[0]?.rounds ?? [],
     budget: tightTokenBudget,
     taskId: 'q1-stop-token-ceiling',
     runner: async ({ branch }) => ({
@@ -201,7 +201,7 @@ async function runDemo() {
     wallClockMs: 30_000,
   };
   const stoppedTurnFan = await fanOut({
-    rounds: QUESTIONS[1].rounds,
+    rounds: QUESTIONS[1]?.rounds ?? [],
     budget: tightTurnBudget,
     taskId: 'q2-stop-turn-budget',
     runner: async ({ branch }) => ({
