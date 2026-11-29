@@ -2,11 +2,11 @@ import { after } from 'next/server';
 import { ToolLoopAgent, tool, isStepCount } from 'ai';
 import { google } from '@ai-sdk/google';
 import { z } from 'zod';
-import { langfuseSpanProcessor } from '@/src/otel/langfuse';
-import { CATALOG } from '@/src/models';
-import { isAgentEnabled } from '@/src/flags';
-import { checkDailyBudget, recordUsage } from '@/src/budget';
-import { MAX_BYTES } from '@/src/multimodal/ask';
+import { langfuseSpanProcessor } from '../../../src/otel/langfuse';
+import { CATALOG } from '../../../src/models';
+import { isAgentEnabled } from '../../../src/flags';
+import { checkDailyBudget, recordUsage } from '../../../src/budget';
+import { MAX_BYTES } from '../../../src/multimodal/ask';
 
 export const maxDuration = 60; // Hobby: максимум 300 с
 
