@@ -42,14 +42,16 @@ export function assertCanonicalInFork(file: string, forkDir = FORK): string | nu
 }
 
 export function check(c: Cite, forkDir = FORK): string | null {
+  if (c.file !== undefined) {
+    const pathErr = assertCanonicalInFork(c.file, forkDir);
+    if (pathErr !== null) return pathErr;
+  }
   try {
     git(['cat-file', '-e', `${c.sha}^{commit}`], forkDir);
   } catch {
     return `коміту ${c.sha} у форку немає`;
   }
   if (c.file === undefined || c.line === undefined) return null;
-  const pathErr = assertCanonicalInFork(c.file, forkDir);
-  if (pathErr !== null) return pathErr;
   try {
     // -L n,n прив'язує цитату до конкретного рядка на конкретному коміті
     git(['blame', '-L', `${c.line},${c.line}`, c.sha, '--', c.file], forkDir);

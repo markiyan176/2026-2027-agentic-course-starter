@@ -182,7 +182,7 @@ describe('Lab 4 Step 04 — Harness Memory & Citation Verification', () => {
     expect(
       check(
         {
-          sha: 'c3cdc118862c0a8db45708b4b03f8e11a8605e8d',
+          sha: 'HEAD',
           file: '../../.env',
           line: 1,
         },
