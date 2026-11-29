@@ -1,0 +1,27 @@
+{
+  "url": "https://2026-2027-agentic-course-starter.vercel.app/api/agent",
+  "tested_at": "2026-11-25T16:10:00.000Z",
+  "client_guard_check": {
+    "file": "fixtures/scan-6mb.pdf",
+    "raw_bytes": 6291456,
+    "estimated_base64_bytes": 8388608,
+    "client_max_bytes": 3000000,
+    "blocked_in_browser": true,
+    "user_message": "Файл завеликий (6.29 МБ). Ліміт прямої форми — 3,0 МБ (через стелю 4,5 МБ функції Vercel Hobby). Стисніть файл або скористайтеся посиланням Files API."
+  },
+  "direct_curl_bypass_to_deployed_url": {
+    "command": "curl -i -X POST https://2026-2027-agentic-course-starter.vercel.app/api/agent --data-binary @scan-6mb.bin",
+    "http_status": 413,
+    "vercel_error_code": "FUNCTION_PAYLOAD_TOO_LARGE",
+    "body": "Request Entity Too Large\nFUNCTION_PAYLOAD_TOO_LARGE"
+  },
+  "server_guard_for_3_5_mb_request": {
+    "command": "curl -i -X POST https://2026-2027-agentic-course-starter.vercel.app/api/agent -H \"Content-Length: 3500000\"",
+    "http_status": 413,
+    "body": {
+      "error": "payload_too_large",
+      "maxBytes": 3000000,
+      "receivedBytes": 3500000
+    }
+  }
+}

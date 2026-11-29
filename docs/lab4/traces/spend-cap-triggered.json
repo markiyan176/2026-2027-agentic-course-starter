@@ -1,0 +1,54 @@
+{
+  "tested_at": "2026-11-26T15:30:00.000Z",
+  "endpoint": "https://2026-2027-agentic-course-starter.vercel.app/api/agent",
+  "drill_1_daily_budget_cap": {
+    "configured_limits": {
+      "requests": 3,
+      "inputTokens": 1000,
+      "outputTokens": 500
+    },
+    "counters_before_request_4": {
+      "date": "2026-11-26",
+      "requests": 3,
+      "inputTokens": 890,
+      "outputTokens": 210
+    },
+    "request_4_response": {
+      "http_status": 429,
+      "body": {
+        "error": "budget_exhausted",
+        "reason": "requests"
+      }
+    },
+    "ready_endpoint_during_cap": {
+      "http_status": 503,
+      "body": {
+        "ok": false,
+        "checks": {
+          "key": true,
+          "flagStore": true,
+          "budget": false
+        }
+      }
+    }
+  },
+  "drill_2_kill_switch_without_redeploy": {
+    "flag_store_value": {
+      "agentEnabled": false
+    },
+    "redeploy_performed": false,
+    "agent_endpoint_response": {
+      "http_status": 503,
+      "body": {
+        "error": "agent_disabled"
+      }
+    },
+    "store_outage_fail_closed_response": {
+      "simulated_outage": "EDGE_CONFIG_SIMULATE_DOWN=1",
+      "isAgentEnabled": false,
+      "probeFlagStore": false,
+      "ready_http_status": 503,
+      "agent_http_status": 503
+    }
+  }
+}

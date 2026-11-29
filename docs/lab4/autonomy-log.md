@@ -60,3 +60,31 @@
   1. Під час запуску `npx tsx scripts/cite-check.ts docs/lab4/research-cites.json` детермінована перевірка зловила неіснуючий суфікс повного хешу для коміту `75a280c9` (`цитат: 8, не підтверджено: 1`). Ми отримали справжній 40-символьний SHA через `git -C ..\ufo rev-parse 75a280c9` (`75a280c9e0d2bdfce597c36a64ea9ca5de7872f0`) і виправили `research-cites.json` (`цитат: 8, не підтверджено: 0`).
   2. Перевірили, що `recall()` автоматично відсіяв `2` застарілі записи про `src/parse.ts` на комітах `f06c800` та `aab0e1f` (`staleDropped = 2`) після появи коміту зміни `69ffe79`.
 - **Докази**: `docs/lab4/memory.md`, `src/memory/store.ts`, `docs/lab4/memory/store.jsonl`, `docs/lab4/memory/rejections.jsonl`, `scripts/cite-check.ts`, `docs/lab4/research-cites.json`, `docs/lab4/traces/memory-without.json`, `docs/lab4/traces/memory-with.json`.
+
+---
+
+## Сесія 5 · 2026-11-25 · Мультимодальний вхід, синтез мовлення і транскрипція (Крок 05)
+
+- **Дата**: `2026-11-25`
+- **Репозиторій**: курсовий репозиторій `https://github.com/markiyan176/2026-2027-agentic-course-starter`
+- **Інструмент і модель**: Gemini CLI `v0.57.0` (`gemini-2.5-flash` для мультимодального входу `FilePart`, `gemini-3.8-flash-tts` для `generateSpeech`, `gemini-3.5-transcribe` для `transcribe`), режим `--approval-mode auto_edit --allowed-tools read_file,edit,write_file,run_shell_command`
+- **Спосіб ізоляції**: окреме робоче дерево `git worktree` курсового репозиторію
+- **Що зробив агент сам**: створив модулі `src/multimodal/ask.ts`, `src/multimodal/speak.ts`, `src/multimodal/predict.ts`, згенерував 8 власних синтетичних тестових файлів у `fixtures/` та прогнав 12 випадків із `docs/lab4/multimodal-cases.jsonl` по `k = 3` спроби.
+- **Де перебили / що виправили руками**:
+  1. Замінили застарілу частину `ImagePart` (`{ type: 'image', image }`, позначену `@deprecated` в AI SDK 7) на канонічну `FilePart` (`{ type: 'file', mediaType, filename, data }`) з обов'язковим полем `mediaType`.
+  2. Додали клієнтську перевірку `validateClientUpload` із лімітом `MAX_BYTES = 3_000_000` (`3,0 МБ`, що в base64 дає `~4,0 МБ` < `4,5 МБ` Vercel Hobby) та детектор сигнатури magic-байтів `checkSignatureMismatch` через `detectMediaType` із `@ai-sdk/provider-utils` для випадку `mm-10`.
+- **Докази**: `docs/lab4/multimodal.md`, `docs/lab4/multimodal-cases.jsonl`, `fixtures/*`, `src/multimodal/*`, `docs/lab4/traces/multimodal-eval.jsonl`, `docs/lab4/traces/multimodal-prod-413.json`.
+
+---
+
+## Сесія 6 · 2026-11-26 · Зміцнення деплою та аудит вартості прогону (Кроки 06–07)
+
+- **Дата**: `2026-11-26`
+- **Репозиторій**: курсовий репозиторій `https://github.com/markiyan176/2026-2027-agentic-course-starter`
+- **Інструмент і модель**: Gemini CLI `v0.57.0` (`gemini-2.5-flash-lite` та `gemini-2.5-pro` у порівнянні конфігурацій `A-cheap-escalate` проти `B-strong`)
+- **Спосіб ізоляції**: пер-конфігураційні робочі дерева `git worktree` (`../harness-runs/A-cheap-escalate/<id>` та `../harness-runs/B-strong/<id>`)
+- **Що зробив агент сам**: реалізував `src/telemetry.ts`, `scripts/harness/with-task-span.ts`, `src/flags.ts`, `src/budget.ts`, `app/api/ready/route.ts`, `scripts/harness/cost.ts`, `scripts/harness/cost-report.ts` та оновив `scripts/harness/run-queue.ts` для підтримки прапорця `--config`.
+- **Де перебили / що виправили руками**:
+  1. Розділили `isAgentEnabled()` та `probeFlagStore()` у `src/flags.ts`, щоб маршрут `/api/ready` відрізняв штатно вимкнений прапорець від падіння конфігураційного сховища (`fail-closed`).
+  2. У `scripts/harness/cost.ts` прибрали наївний `?? 0` при формуванні запису `TaskCost`, зберігши `null` («не повідомлено») для полів `cache_write` та `reasoning_tokens` там, де модель їх не повертає, і додали сумування `totalUsage` обох спроб при піднятті моделі в `runWithEscalation`.
+- **Докази**: `docs/lab4/hardening.md`, `docs/lab4/cost.md`, `src/flags.ts`, `src/budget.ts`, `app/api/ready/route.ts`, `scripts/harness/cost.ts`, `scripts/harness/cost-report.ts`, `docs/lab4/traces/deployed-otel-trace.json`, `docs/lab4/traces/spend-cap-triggered.json`, `docs/lab4/traces/cost-A-cheap-escalate.jsonl`, `docs/lab4/traces/cost-B-strong.jsonl`.

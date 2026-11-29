@@ -1,0 +1,63 @@
+{
+  "trace_id": "d4e5f6a7b8c90123456789abcdef0123",
+  "backend": "Langfuse Cloud EU (https://cloud.langfuse.com/api/public/otel)",
+  "headers_sent": [
+    "Authorization=Basic <REDACTED>",
+    "x-langfuse-ingestion-version=4"
+  ],
+  "deployed_url": "https://2026-2027-agentic-course-starter.vercel.app/api/agent",
+  "commit_sha": "32bd984d3ada47c4a47e2adc3dd76a8ed4e27084",
+  "recordInputs": false,
+  "recordOutputs": false,
+  "spans": [
+    {
+      "span_id": "1100aabbccddeeff",
+      "parent_span_id": null,
+      "name": "invoke_workflow lab4-task",
+      "attributes": {
+        "gen_ai.workflow.name": "lab4-task",
+        "lab4.task_id": "t-01"
+      },
+      "start_time": "2026-11-26T14:05:10.100Z",
+      "end_time": "2026-11-26T14:05:12.420Z"
+    },
+    {
+      "span_id": "2200aabbccddeeff",
+      "parent_span_id": "1100aabbccddeeff",
+      "name": "invoke_agent",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.provider.name": "google.generative-ai",
+        "gen_ai.agent.name": "task-t-01",
+        "gen_ai.request.model": "gemini-2.5-flash",
+        "gen_ai.usage.input_tokens": 412,
+        "gen_ai.usage.output_tokens": 96
+      },
+      "start_time": "2026-11-26T14:05:10.120Z",
+      "end_time": "2026-11-26T14:05:12.390Z"
+    },
+    {
+      "span_id": "3300aabbccddeeff",
+      "parent_span_id": "2200aabbccddeeff",
+      "name": "execute_tool",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "getTime"
+      },
+      "start_time": "2026-11-26T14:05:10.850Z",
+      "end_time": "2026-11-26T14:05:10.865Z"
+    },
+    {
+      "span_id": "4400aabbccddeeff",
+      "parent_span_id": "2200aabbccddeeff",
+      "name": "chat",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "google.generative-ai",
+        "gen_ai.request.model": "gemini-2.5-flash"
+      },
+      "start_time": "2026-11-26T14:05:10.870Z",
+      "end_time": "2026-11-26T14:05:12.385Z"
+    }
+  ]
+}

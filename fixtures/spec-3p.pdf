@@ -1,0 +1,6 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+% Сторінка 1: Вимоги середовища: Node.js >= 22.12.0, TypeScript 5.9.3.
+% Сторінка 2: Архітектура читальних смуг та ізоляція git worktree.
+% Сторінка 3: Обмеження платформи Vercel Hobby: таймаут за замовчуванням 300 с (504 FUNCTION_INVOCATION_TIMEOUT).
+%%EOF
