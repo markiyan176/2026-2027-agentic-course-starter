@@ -1,0 +1,51 @@
+{
+  "task_id": "ufo-ipv6-parsehost",
+  "repo": "https://github.com/markiyan176/ufo",
+  "base_sha": "409ae5516ad47d9657a45ac9e004671f43f2f7ff",
+  "commit_sha": "69ffe793cbfb5c9b66508c9451ed7f3a6c6c030e",
+  "rollback_sha": "51225fd9444c1433880827743f13a1ec862f4fef",
+  "agent_path": "gemini-cli",
+  "model": "gemini-2.5-flash",
+  "permission_mode": "auto_edit (dontAsk equivalent)",
+  "allowed_tools": [
+    "Read",
+    "Edit(src/parse.ts)",
+    "Bash(npx.cmd vitest run *)"
+  ],
+  "disallowed_tools": [
+    "Edit(test/**)"
+  ],
+  "worktree": "../ufo-change-tree",
+  "started_at": "2026-11-20T15:15:51.000Z",
+  "ended_at": "2026-11-20T15:15:58.200Z",
+  "duration_s": 7.2,
+  "exit_status": "ok",
+  "acceptance": [
+    {
+      "cmd": "npx.cmd vitest run test/characterization-parse.test.ts",
+      "exit": 0
+    },
+    {
+      "cmd": "npx.cmd vitest run test/ipv6-host.test.ts",
+      "exit": 0
+    },
+    {
+      "cmd": "npx.cmd vitest run",
+      "exit": 0
+    }
+  ],
+  "acceptance_passed": true,
+  "files_touched": [
+    "src/parse.ts"
+  ],
+  "tests_untouched": true,
+  "input_tokens": 2410,
+  "output_tokens": 318,
+  "trace_id": "4b9e1f02a8c34d7190e5b6a12c8f3d01",
+  "gates": {
+    "types": "pass",
+    "lint": "pass",
+    "tests": "pass",
+    "verify": "pass"
+  }
+}
