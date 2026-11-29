@@ -1,0 +1,2 @@
+{"at":"2026-11-29T13:21:26.222Z","taskId":"q1-stop-token-ceiling","limit":"token-ceiling","round":0,"spent":{"calls":4,"input":1720,"output":560,"unreported":0,"ms":0.16629999999986467}}
+{"at":"2026-11-29T13:21:26.223Z","taskId":"q2-stop-turn-budget","limit":"turn-budget","round":0,"spent":{"calls":0,"input":0,"output":0,"unreported":0,"ms":0}}

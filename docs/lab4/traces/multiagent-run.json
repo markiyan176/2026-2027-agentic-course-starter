@@ -1,0 +1,67 @@
+{
+  "run_at": "2026-11-23T14:20:00.000Z",
+  "budget": {
+    "maxBranches": 4,
+    "maxTurns": 8,
+    "stepsPerBranch": 4,
+    "tokenCeiling": 12000,
+    "wallClockMs": 30000
+  },
+  "questions": [
+    {
+      "question_id": "q1",
+      "ok": true,
+      "wall_ms": 33,
+      "compute_ms": 129.4,
+      "calls": 6,
+      "input_tokens": 3191,
+      "output_tokens": 875,
+      "unreported_calls": 0,
+      "verifier_model": "ollama/qwen2.5-coder:7b"
+    },
+    {
+      "question_id": "q2",
+      "ok": true,
+      "wall_ms": 30.3,
+      "compute_ms": 120.7,
+      "calls": 6,
+      "input_tokens": 3268,
+      "output_tokens": 913,
+      "unreported_calls": 0,
+      "verifier_model": "ollama/qwen2.5-coder:7b"
+    },
+    {
+      "question_id": "q3",
+      "ok": true,
+      "wall_ms": 30.7,
+      "compute_ms": 122.7,
+      "calls": 6,
+      "input_tokens": 3306,
+      "output_tokens": 951,
+      "unreported_calls": 0,
+      "verifier_model": "ollama/qwen2.5-coder:7b"
+    },
+    {
+      "question_id": "q4",
+      "ok": true,
+      "wall_ms": 30.5,
+      "compute_ms": 106.2,
+      "calls": 6,
+      "input_tokens": 2878,
+      "output_tokens": 833,
+      "unreported_calls": 1,
+      "verifier_model": "ollama/qwen2.5-coder:7b"
+    },
+    {
+      "question_id": "q5",
+      "ok": true,
+      "wall_ms": 30.7,
+      "compute_ms": 91.9,
+      "calls": 6,
+      "input_tokens": 3490,
+      "output_tokens": 1027,
+      "unreported_calls": 0,
+      "verifier_model": "ollama/qwen2.5-coder:7b"
+    }
+  ]
+}

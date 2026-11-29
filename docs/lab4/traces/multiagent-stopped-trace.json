@@ -1,0 +1,63 @@
+{
+  "trace_id": "7e3a91c04f284b158e90d31a5c72e109",
+  "service": "lab4-harness",
+  "recordInputs": false,
+  "recordOutputs": false,
+  "stopped_runs": [
+    {
+      "taskId": "q1-stop-token-ceiling",
+      "limit_triggered": "token-ceiling",
+      "round": 0,
+      "when": "after_round_0_at_fan_in",
+      "orchestrator_action": "fail_closed_before_synthesizer",
+      "blocked_reason": "budget_stopped:token-ceiling",
+      "spent": {
+        "calls": 4,
+        "input": 1720,
+        "output": 560,
+        "unreported": 0,
+        "ms": 0.16629999999986467
+      },
+      "spans": [
+        {
+          "name": "invoke_workflow lab4-multiagent",
+          "agent": "q1-stop-token-ceiling"
+        },
+        {
+          "name": "invoke_agent",
+          "gen_ai.agent.name": "q1-stop-token-ceiling/history",
+          "tokens": 570
+        },
+        {
+          "name": "invoke_agent",
+          "gen_ai.agent.name": "q1-stop-token-ceiling/deps",
+          "tokens": 570
+        },
+        {
+          "name": "invoke_agent",
+          "gen_ai.agent.name": "q1-stop-token-ceiling/module",
+          "tokens": 570
+        },
+        {
+          "name": "invoke_agent",
+          "gen_ai.agent.name": "q1-stop-token-ceiling/tests",
+          "tokens": 570
+        }
+      ]
+    },
+    {
+      "taskId": "q2-stop-turn-budget",
+      "limit_triggered": "turn-budget",
+      "round": 0,
+      "when": "before_round_0",
+      "orchestrator_action": "aborted_before_spawning_branches",
+      "spent": {
+        "calls": 0,
+        "input": 0,
+        "output": 0,
+        "unreported": 0,
+        "ms": 0
+      }
+    }
+  ]
+}

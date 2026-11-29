@@ -1,0 +1,12 @@
+{
+  "trace_id": "a104f892c3e14b709d2104e8f7b3c201",
+  "mode": "without_memory",
+  "task_id": "ufo-verify-setup-and-parsehost",
+  "duration_s": 14.8,
+  "model_calls": 5,
+  "input_tokens": 3420,
+  "output_tokens": 810,
+  "repeated_known_mistake": true,
+  "mistake_detail": "Без памʼяті агент спочатку запустив чистий npm install (отримав ERESOLVE на typescript@^6.0.3) і запустив dependency-cruiser без --no-config (отримав код виходу 1), витративши 2 зайві ходи на виправлення.",
+  "eval_pass_rate": 0.917
+}

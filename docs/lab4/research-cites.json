@@ -1,0 +1,58 @@
+﻿[
+  {
+    "id": "c-01",
+    "claim": "У 2020-12-16 коміт ad5d6799 замінив host.split(':') на регулярний вираз для підтримки IPv6 URL і додав фікстуру з IPv6 у test/normalize.test.ts",
+    "sha": "ad5d6799c3edf23fb3409e59d0ff5d6b78682d2d",
+    "file": "test/normalize.test.ts",
+    "line": 26
+  },
+  {
+    "id": "c-02",
+    "claim": "У 2023-02-17 коміт 9741e575 у функції parseHost замінив регулярний вираз на /([^/:]*):?(\\d+)?/, який зупиняється на першій двокрапці всередині IPv6-хоста",
+    "sha": "9741e57547816901cd6539557adce163e73ffbde",
+    "file": "src/parse.ts",
+    "line": 68
+  },
+  {
+    "id": "c-03",
+    "claim": "У коміті 75a280c9 автор змінив тип ParsedHost.port назад на string, але залишив деструктуризацію regex-групи (\\d+)?, яка повертає undefined при відсутності порту",
+    "sha": "75a280c9e0d2bdfce597c36a64ea9ca5de7872f0",
+    "file": "src/parse.ts",
+    "line": 19
+  },
+  {
+    "id": "c-04",
+    "claim": "На нульовій точці форка f06c800d функція parseHost розташована у src/parse.ts на рядку 157 і використовує /([^/:]*):?(\\d+)?/ на рядку 158",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "file": "src/parse.ts",
+    "line": 158
+  },
+  {
+    "id": "c-05",
+    "claim": "Геттери $URL.hostname та $URL.port у src/url.ts безпосередньо делегують розбір функції parseHost(this.host)",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "file": "src/url.ts",
+    "line": 41
+  },
+  {
+    "id": "c-06",
+    "claim": "Функція normalizeURL у src/utils.ts викликає parseURL і encodeHost(decode(parsed.host)), але НЕ викликає parseHost, через що старий тест IPv6 у test/normalize.test.ts залишався зеленим після поломки parseHost",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "file": "src/utils.ts",
+    "line": 601
+  },
+  {
+    "id": "c-07",
+    "claim": "Коміт 409ae551 додав новий тестовий файл test/ipv6-host.test.ts із перевіркою parseHost('[::1]:8080') та parseHost('[2001:db8:85a3:8d3:1319:8a2e:370:7348]')",
+    "sha": "409ae5516ad47d9657a45ac9e004671f43f2f7ff",
+    "file": "test/ipv6-host.test.ts",
+    "line": 6
+  },
+  {
+    "id": "c-08",
+    "claim": "Коміт 69ffe793 виправив регулярний вираз у src/parse.ts#L158 на /(\\[[^\\]]+\\]|[^/:]*):?(\\d+)?/, відновивши підтримку IPv6-літералів у квадратних дужках",
+    "sha": "69ffe793cbfb5c9b66508c9451ed7f3a6c6c030e",
+    "file": "src/parse.ts",
+    "line": 158
+  }
+]

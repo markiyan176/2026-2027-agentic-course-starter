@@ -1,0 +1,18 @@
+{
+  "trace_id": "b205e913d4f24c81ae3215f9a8c4d302",
+  "mode": "with_memory",
+  "task_id": "ufo-verify-setup-and-parsehost",
+  "memory_recall": {
+    "used": 8,
+    "total": 10,
+    "staleDropped": 2,
+    "cutBytes": 0
+  },
+  "duration_s": 8.6,
+  "model_calls": 3,
+  "input_tokens": 2640,
+  "output_tokens": 495,
+  "repeated_known_mistake": false,
+  "mistake_detail": "Завдяки записам constraint і decision у памʼяті агент одразу викликав npm.cmd install --legacy-peer-deps та depcruise --no-config, а застарілий запис про неробочий parseHost на f06c800 був автоматично відфільтрований (staleDropped=2).",
+  "eval_pass_rate": 1
+}

@@ -1,0 +1,5 @@
+{"at":"2026-11-29T13:21:28.341Z","reason":"схоже на цілий файл","kind":"outcome","source":"test-rejection-multiline"}
+{"at":"2026-11-29T13:21:28.343Z","reason":"схоже на ключ або токен","kind":"constraint","source":"test-rejection-long-literal"}
+{"at":"2026-11-29T13:21:28.343Z","reason":"схоже на секрет у форматі ключ=значення","kind":"decision","source":"test-rejection-key-value"}
+{"at":"2026-11-29T13:21:28.344Z","reason":"небезпечний шлях у paths: ../../secrets.env","kind":"outcome","source":"test-rejection-path-traversal"}
+{"at":"2026-11-29T13:21:28.345Z","reason":"схоже на ключ або токен","kind":"decision","source":"false-positive-long-identifier"}

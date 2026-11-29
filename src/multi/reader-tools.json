@@ -1,0 +1,16 @@
+{
+  "role": "reader",
+  "permissionMode": "dontAsk",
+  "rootDir": "../ufo",
+  "allowedTools": [
+    "read_file",
+    "git_log_follow",
+    "git_blame_ignore_rev",
+    "depcruise_read"
+  ],
+  "disallowedTools": [
+    "write_file",
+    "edit",
+    "run_shell_command"
+  ]
+}

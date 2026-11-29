@@ -32,3 +32,31 @@
   2. Додали тести на раніше непокриті гілки `src/parse.ts#L69` (`defaultProto` у `parseURL`) та `src/parse.ts#L191-L193` (`protocolRelative` у `stringifyParsedURL`), що підняло покриття гілок (`% Branch`) `src/parse.ts` з `88.67%` до `92.45%`.
   3. Запустили мутаційне тестування `@stryker-mutator/core@10.0.0` + `@stryker-mutator/vitest-runner@10.0.0` з `mutate: ['src/parse.ts']` і розібрали кожного вижилого мутанта.
 - **Докази**: `docs/lab4/characterization.md`, коміт `test: add characterization tests for src/parse.ts` у форку `markiyan176/ufo`.
+
+---
+
+## Сесія 3 · 2026-11-23 · Мультиагентна функціональність із бюджетом і верифікатором на fan-in (Крок 03)
+
+- **Дата**: `2026-11-23`
+- **Репозиторій**: курсовий репозиторій `https://github.com/markiyan176/2026-2027-agentic-course-starter` (читальні гілки звертаються до форка `../ufo` на коміті `69ffe793cbfb5c9b66508c9451ed7f3a6c6c030e`)
+- **Інструмент і модель**: Gemini CLI `v0.57.0` (`gemini-2.5-flash` для 4 читальних гілок і звідника) + міжмодельний верифікатор `ollama/qwen2.5-coder:7b` на `fan-in`, режим `dontAsk` / `--approval-mode auto_edit` із конфігурацією читальних інструментів `src/multi/reader-tools.json`
+- **Спосіб ізоляції**: читальні гілки обмежені білим списком інструментів читання та коренем `../ufo`, єдина смуга запису — після `isBlocked(report) === false`
+- **Що зробив агент сам**: реалізував облік бюджету `src/multi/budget.ts` (`maxBranches`, `maxTurns`, `stepsPerBranch`, `tokenCeiling`, `wallClockMs`), паралельне розгалуження `src/multi/fanout.ts` із `Promise.allSettled` та `AbortController`, і прогнав 5 складених питань про `markiyan176/ufo`.
+- **Де перебили / що виправили руками**:
+  1. Додали другу перевірку бюджету `over(0)` після завершення раунду (на `fan-in`) перед запуском звідника, бо в однораундовому прогоні перевірка лише перед стартом раунду бачила `0` витрачених токенів і пропускала перевищення `tokenCeiling`.
+  2. Виправили облік `inputTokens: number | undefined`: додали лічильник `unreported` та `addLost` для впалих/скасованих гілок, щоб не ховати списані з добової квоти виклики.
+- **Докази**: `docs/lab4/multiagent.md`, `src/multi/budget.ts`, `src/multi/fanout.ts`, `docs/lab4/traces/multiagent-run.json`, `docs/lab4/traces/multiagent-stopped-trace.json`, `docs/lab4/traces/budget-stop.jsonl`.
+
+---
+
+## Сесія 4 · 2026-11-24 · Постійна памʼять харнеса та глибоке дослідження з перевіркою цитат (Крок 04)
+
+- **Дата**: `2026-11-24`
+- **Репозиторій**: курсовий репозиторій `https://github.com/markiyan176/2026-2027-agentic-course-starter` + читальне дослідження у форку `https://github.com/markiyan176/ufo`
+- **Інструмент і модель**: Gemini CLI `v0.57.0` (`gemini-2.5-flash`) + детермінований перевірник цитат `scripts/cite-check.ts`
+- **Спосіб ізоляції**: модель пропонує записи виключно через `proposeMemoryEntry` зі строгою Zod-схемою `entry`, читальне дослідження виконується з коренем у `../ufo` та перевіркою канонічності шляху `assertCanonicalInFork`
+- **Що зробив агент сам**: згенерував 10 записів для `docs/lab4/memory/store.jsonl` та чернетку з 8 цитат у `docs/lab4/research-cites.json` для дослідницького питання про причину поломки IPv6 у `parseHost`.
+- **Де перебили / що виправили руками**:
+  1. Під час запуску `npx tsx scripts/cite-check.ts docs/lab4/research-cites.json` детермінована перевірка зловила неіснуючий суфікс повного хешу для коміту `75a280c9` (`цитат: 8, не підтверджено: 1`). Ми отримали справжній 40-символьний SHA через `git -C ..\ufo rev-parse 75a280c9` (`75a280c9e0d2bdfce597c36a64ea9ca5de7872f0`) і виправили `research-cites.json` (`цитат: 8, не підтверджено: 0`).
+  2. Перевірили, що `recall()` автоматично відсіяв `2` застарілі записи про `src/parse.ts` на комітах `f06c800` та `aab0e1f` (`staleDropped = 2`) після появи коміту зміни `69ffe79`.
+- **Докази**: `docs/lab4/memory.md`, `src/memory/store.ts`, `docs/lab4/memory/store.jsonl`, `docs/lab4/memory/rejections.jsonl`, `scripts/cite-check.ts`, `docs/lab4/research-cites.json`, `docs/lab4/traces/memory-without.json`, `docs/lab4/traces/memory-with.json`.
